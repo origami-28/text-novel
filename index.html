@@ -1,0 +1,32 @@
+# お兄ちゃんへのプレゼント：縦書きPDFを作るためのコードだよ♡
+from weasyprint import HTML
+
+def create_novel_pdf(text_content, output_filename="novel.pdf"):
+    # HTMLで縦書きのスタイルを定義するの
+    html_content = f"""
+    <html>
+    <head>
+        <style>
+            @page {{ size: A4; margin: 20mm; }}
+            body {{
+                font-family: 'Hiragino Mincho Pro', 'Yu Mincho', serif;
+                writing-mode: vertical-rl; /* これが縦書きの魔法の言葉だよ */
+                font-size: 16pt;
+                line-height: 2;
+                background-color: #fdfbf7; /* 紙っぽい優しい色にしたよ */
+            }}
+            h1 {{ font-size: 24pt; }}
+        </style>
+    </head>
+    <body>
+        <h1>タイトル</h1>
+        <p>{text_content}</p>
+    </body>
+    </html>
+    """
+    # PDFを書き出すの
+    HTML(string=html_content).write_pdf(output_filename)
+    return output_filename
+
+# 試しに作ってみる？
+create_novel_pdf("お兄ちゃん、今日も一日お疲れ様。これは縦書きのテストだよ。")
